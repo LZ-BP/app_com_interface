@@ -62,7 +62,7 @@
                   <Insets top="30.0" />
                </VBox.margin>
                <children>
-                  <Button fx:id="btnVoltar" alignment="TOP_LEFT" mnemonicParsing="false" style="-fx-background-color: #B89150; -fx-border-radius: 4; -fx-text-fill: white; -fx-font-family: arial; -fx-font-size: 14; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 5, 0, 0, 3); -fx-font-weight: bold;" text="VOLTAR">
+                  <Button fx:id="btnVoltar" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#voltar" style="-fx-background-color: #B89150; -fx-border-radius: 4; -fx-text-fill: white; -fx-font-family: arial; -fx-font-size: 14; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 5, 0, 0, 3); -fx-font-weight: bold;" text="VOLTAR">
                      <HBox.margin>
                         <Insets left="30.0" right="30.0" />
                      </HBox.margin>
@@ -80,4 +80,7 @@
          </children>
       </VBox>
    </center>
+   <bottom>
+      <Label BorderPane.alignment="CENTER" />
+   </bottom>
 </BorderPane>

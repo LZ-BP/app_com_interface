@@ -16,6 +16,8 @@ public class CadastroController {
     @FXML
     PasswordField txtSenha;
 
+    CadastroDAO cadastroDAO = new CadastroDAO();
+
     @FXML
     PasswordField txtConfirmarSenha;
 
@@ -26,5 +28,17 @@ public class CadastroController {
     @FXML
     Button btnCadastrar;
 
+    @FXML
+    protected void voltar() throws Exception {
+        HelloApplication.trocadorDeTelas("hello-view.fxml");
+    }
 
+    @FXML
+    protected void cadastrar(){
+        String nome = txtNome.getText();
+        String email = txtEmail.getText();
+        String senha = txtSenha.getText();
+        String confirmarSenha = txtConfirmarSenha.getText();
+        if()
+    }
 }
