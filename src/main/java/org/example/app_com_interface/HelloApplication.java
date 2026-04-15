@@ -18,7 +18,7 @@ public class HelloApplication extends Application {
         primaryStage = stage;
 
         // Carrega a tela inicial (login.fxml)
-        trocadorDeTelas("hello-view.fxml");
+        trocadorDeTelas("telaLogin.fxml");
 
         primaryStage.setTitle("Tela login");
         primaryStage.show();

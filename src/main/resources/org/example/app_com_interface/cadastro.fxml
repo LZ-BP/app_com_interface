@@ -6,81 +6,100 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.app_com_interface.CadastroController">
+<BorderPane prefHeight="400.0" prefWidth="600.0"
+            stylesheets="@../../../css/styles.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.app_com_interface.CadastroController">
+
+   <!-- 🔵 LADO ESQUERDO (IMAGEM) -->
    <left>
-      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <StackPane prefWidth="220">
          <children>
-            <ImageView fitHeight="400.0" fitWidth="200.0" pickOnBounds="true">
+            <ImageView fitHeight="400" fitWidth="220" preserveRatio="false">
                <image>
-                  <Image url="@../../../images/Logo_na_regua_app.jpeg" />
+                  <Image url="@../../../images/Logo_na_regua_app.jpeg"/>
                </image>
             </ImageView>
-         </children></Pane>
-   </left>
-   <center>
-      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label text="Crie sua conta">
-               <font>
-                  <Font name="Arial Bold" size="22.0" />
-               </font>
-               <padding>
-                  <Insets bottom="10.0" />
-               </padding>
-               <VBox.margin>
-                  <Insets top="15.0" />
-               </VBox.margin>
-            </Label>
-            <TextField fx:id="txtNome" promptText="NOME">
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-               <VBox.margin>
-                  <Insets left="15.0" right="15.0" top="30.0" />
-               </VBox.margin>
-            </TextField>
-            <TextField fx:id="txtEmail" layoutX="10.0" layoutY="36.0" promptText="EMAIL">
-               <VBox.margin>
-                  <Insets left="15.0" right="15.0" top="15.0" />
-               </VBox.margin>
-            </TextField>
-            <PasswordField fx:id="txtSenha" promptText="SENHA">
-               <VBox.margin>
-                  <Insets left="15.0" right="15.0" top="15.0" />
-               </VBox.margin>
-            </PasswordField>
-            <PasswordField fx:id="txtConfirmarSenha" layoutX="10.0" layoutY="141.0" promptText="CONFIRME SUA SENHA ">
-               <VBox.margin>
-                  <Insets left="15.0" right="15.0" top="15.0" />
-               </VBox.margin>
-            </PasswordField>
-            <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="200.0">
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-               <VBox.margin>
-                  <Insets top="30.0" />
-               </VBox.margin>
-               <children>
-                  <Button fx:id="btnVoltar" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#voltar" style="-fx-background-color: #B89150; -fx-border-radius: 4; -fx-text-fill: white; -fx-font-family: arial; -fx-font-size: 14; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 5, 0, 0, 3); -fx-font-weight: bold;" text="VOLTAR">
-                     <HBox.margin>
-                        <Insets left="30.0" right="30.0" />
-                     </HBox.margin>
-                  </Button>
-                  <Button fx:id="btnCadastrar" alignment="CENTER" mnemonicParsing="false" style="-fx-background-color: #B89150; -fx-border-radius: 4; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 5, 0, 0, 3); -fx-font-family: arial; -fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: white;" text="CRIAR CONTA">
-                     <HBox.margin>
-                        <Insets left="100.0" right="30.0" />
-                     </HBox.margin>
-                  </Button>
-               </children>
-               <padding>
-                  <Insets bottom="50.0" top="50.0" />
-               </padding>
-            </HBox>
          </children>
+      </StackPane>
+   </left>
+
+   <!-- 🟡 FORMULÁRIO -->
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="10" styleClass="vbox">
+
+         <!-- 🔥 TÍTULO -->
+         <Label text="Crie sua conta" styleClass="glitch-text">
+            <font>
+               <Font name="Arial Bold" size="24"/>
+            </font>
+            <VBox.margin>
+               <Insets top="20"/>
+            </VBox.margin>
+         </Label>
+
+         <!-- 👤 NOME -->
+         <TextField fx:id="txtNome"
+                    promptText="NOME"
+                    styleClass="campo-texto">
+            <VBox.margin>
+               <Insets left="20" right="20" top="20"/>
+            </VBox.margin>
+         </TextField>
+
+         <!-- 📧 EMAIL -->
+         <TextField fx:id="txtEmail"
+                    promptText="EMAIL"
+                    styleClass="campo-texto">
+            <VBox.margin>
+               <Insets left="20" right="20" top="10"/>
+            </VBox.margin>
+         </TextField>
+
+         <!-- 🔒 SENHA -->
+         <PasswordField fx:id="txtSenha"
+                        promptText="SENHA"
+                        styleClass="campo-texto">
+            <VBox.margin>
+               <Insets left="20" right="20" top="10"/>
+            </VBox.margin>
+         </PasswordField>
+
+         <!-- 🔒 CONFIRMAR SENHA -->
+         <PasswordField fx:id="txtConfirmarSenha"
+                        promptText="CONFIRME SUA SENHA"
+                        styleClass="campo-texto">
+            <VBox.margin>
+               <Insets left="20" right="20" top="10"/>
+            </VBox.margin>
+         </PasswordField>
+
+         <!-- ⚠️ MENSAGEM -->
+         <Label fx:id="lblErro" text="">
+            <VBox.margin>
+               <Insets top="10"/>
+            </VBox.margin>
+         </Label>
+
+         <!-- 🔘 BOTÕES -->
+         <HBox alignment="CENTER" spacing="20">
+            <VBox.margin>
+               <Insets top="20"/>
+            </VBox.margin>
+
+            <Button fx:id="btnVoltar"
+                    text="VOLTAR"
+                    onAction="#voltar"
+                    styleClass="btn-voltar"/>
+
+            <Button fx:id="btnCadastrar"
+                    text="CRIAR CONTA"
+                    onAction="#cadastrar"
+                    styleClass="btn-primario"/>
+         </HBox>
+
       </VBox>
    </center>
-   <bottom>
-      <Label BorderPane.alignment="CENTER" />
-   </bottom>
+
 </BorderPane>
