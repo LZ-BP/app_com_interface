@@ -24,11 +24,11 @@ public class HelloController {
 
     @FXML
     protected void onBtnLoginClick() {
-       LoginDAO usuario = new LoginDAO();
+       LoginDAO usuarios = new LoginDAO();
        String usuarioDigitado = txtUsuario.getText();
        String senhaDigitado = txtSenha.getText();
 
-       boolean autenticado = usuario.autenticar (usuarioDigitado, senhaDigitado);
+       boolean autenticado = usuarios.autenticar (usuarioDigitado, senhaDigitado);
 
        if (autenticado) {
            labelLogin.setText("Usuario e senha corretos!!");

@@ -74,6 +74,19 @@ public class CadastroController {
 
         CadastroDAO cadastroDAO = new CadastroDAO();
 
+
+        cadastroDAO.cadastraUsuario(nome, email, senha);
+
+        Alert alerta = new  Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("Cadastro realizado");
+        alerta.setHeaderText(null);
+        alerta.setContentText("Cadastro realizado com sucesso");
+        alerta.showAndWait();
+
+        txtNome.clear();
+        txtEmail.clear();
+        txtSenha.clear();
+        txtConfirmarSenha.clear();
     }
 
 
